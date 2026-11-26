@@ -1,1 +1,1 @@
-# trip-sure
+# trip-sure web chat bot
