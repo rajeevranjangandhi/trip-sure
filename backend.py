@@ -1,4 +1,4 @@
-import os
+﻿import os
 import certifi
 
 from dotenv import load_dotenv
@@ -39,7 +39,7 @@ def get_database_url():
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-llm = ChatGroq(model = "llama-3.3-70b-versatile",api_key=GROQ_API_KEY)
+llm = ChatGroq(model = "openai/gpt-oss-120b",api_key=GROQ_API_KEY)
 
 
 class TravelState(TypedDict):
