@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripSure · AI Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
+    <script src="{{ url_for('static', path='script.js') }}" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">✈</span>
+                <div>
+                    <h1>TripSure</h1>
+                    <p>AI travel planner</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="layout">
+        <aside class="sidebar">
+            <button id="new-trip" type="button" class="btn btn-outline">+ New trip</button>
+
+            <div class="sidebar-section">
+                <h2>How it works</h2>
+                <ol class="pipeline">
+                    <li>Flight agent</li>
+                    <li>Hotel agent</li>
+                    <li>Itinerary agent</li>
+                    <li>Final planner</li>
+                </ol>
+            </div>
+
+            <p class="thread">Session: <code id="thread-id">new</code></p>
+        </aside>
+
+        <main class="chat">
+            <div id="messages" class="messages">
+                <div class="welcome">
+                    <h2>Where do you want to go?</h2>
+                    <p>Describe your trip: where from, where to, how long, and your budget.
+                        Flight, hotel and itinerary agents will work on a complete plan.</p>
+                    <div class="suggestions">
+                        <button type="button" class="suggestion">Plan a 7 day Japan trip from Delhi in April on a mid-range budget</button>
+                        <button type="button" class="suggestion">5 days in Bali from Mumbai for a couple, beaches and food</button>
+                        <button type="button" class="suggestion">Weekend trip from Bangalore to Goa under ₹25,000</button>
+                        <button type="button" class="suggestion">10 day Europe trip from Chennai covering Paris, Rome and Swiss Alps</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form" class="composer">
+                <textarea id="message-input" rows="1"
+                          placeholder="e.g. Plan a 7 day Japan trip from India in April…"
+                          required></textarea>
+                <button type="submit" id="send-btn" class="btn btn-primary">Plan trip</button>
+            </form>
+            <p class="hint">Enter to send · Shift+Enter for a new line · Planning can take up to a minute</p>
+        </main>
+        </div>
+    </div>
+
+    <template id="details-template">
+        <details class="details">
+            <summary>Agent details</summary>
+            <div class="tabs">
+                <button type="button" class="tab active" data-tab="flight_results">Flights</button>
+                <button type="button" class="tab" data-tab="hotel_results">Hotels</button>
+                <button type="button" class="tab" data-tab="itinerary">Itinerary draft</button>
+            </div>
+            <div class="tab-panel markdown"></div>
+        </details>
+    </template>
+</body>
+</html>
